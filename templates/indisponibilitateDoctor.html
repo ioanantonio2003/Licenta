@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indisponibilitate</title>
+    <script src="{{ url_for('static', filename='indisponibilitateDoctor.js') }}" defer></script>
+    
+    <style>
+         /* CSS - IL PUNEM AICI */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6; /* culoarea la background */
+            color: #333;
+        }
+
+        /* BARA DE NAVIGATIE */
+        .navbar {
+            background-color: #1a293b; /* culoarea la background */
+            color: white; /* culoarea scrisului  */
+            padding: 15px 30px; /* padding-ul*/
+            display: flex; /* container-flex pentru align-items/justfy-content */
+            justify-content: space-between;  /* in stanga numele spitalului si dreapta optiunile  */
+            align-items: center; /* elementele centrate pe mijloc */
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5); /* Umbra */
+        }
+
+        .navbar-titlu {
+            font-size: 25px; 
+        }
+
+        .navbar-optiuni a {
+            color: white;
+            text-decoration: none; /* sa nu fie subliniate */
+            margin-left: 20px; /* distanta dintre ele si * */
+            font-size: 15px;
+            transition: color 0.5s; /*la hover */
+        }
+
+        .navbar-optiuni a:hover {
+            color: #4da6ff; /* la hover se face culoarea asta */
+        }
+
+        .container {
+            max-width: 700px; /* marimea containerului maxim */
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* panoul de absenta */
+        .panou-absenta {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); /* Umbra */
+            border-top: 5px solid #e74c3c; /* border rosu doar sus */
+        }
+
+        /* Titlul */
+        .panou-absenta h2 {
+            margin-top: 0;
+            color: #1a293b;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .form-grup { 
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column; /* tip coloana */
+        }
+
+       /* LABEL */
+        .form-grup label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #1a293b; }
+        
+        
+        .form-grup select, .form-grup input, .form-grup textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px; font-size: 14px;
+            font-family: inherit;/* PARINTE */
+            background-color: #fff;
+        }
+
+        /*Datele */
+        .grid-date {
+            display: grid; /*devin celule  */
+            grid-template-columns: 1fr 1fr;/*2 parti egale */
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /*Butonul */
+        .buton-blocheaza {
+            background-color: #e74c3c; color: white; border: none; padding: 14px;
+            border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; font-size: 16px;
+            transition: 0.3s; margin-top: 10px;
+        }
+        .buton-blocheaza:hover { background-color: #c0392b; }
+
+        @media (max-width: 768px) {
+            .grid-date { grid-template-columns: 1fr; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bara de navgiatie -->
+    <nav class="navbar">
+        <!-- Numele spitalului -->
+        <div class="navbar-titlu">AntonioMed - Admin</div>
+        <!-- Optiunile -->
+        <div class="navbar-optiuni">
+            <a href="/dashboardAdmin">Dashboard</a>
+            <a href="/pacienti">Pacienți</a>
+            <a href="/adaugare_raport">Rapoarte Medicale</a>
+            <a href="/indisponibilitate_doctor">Indisponibilitati</a>
+            <a href="/inregistrare">Deconectare</a>
+        </div>
+    </nav>
+
+    <!-- Panoul pentru absenta -->
+    <div class="container">
+        <div class="panou-absenta">
+            <h2>Blocare Interval Indisponibilitate</h2>
+            
+            <div class="form-grup">
+                <label>1. Selectează Doctorul</label>
+                <select id="selecteaza-doctor">
+                    <option value="">Se încarcă lista doctorilor...</option>
+                </select>
+            </div>
+
+            <div class="grid-date">
+                <div class="form-grup">
+                    <label>2. Data Început</label>
+                    <input type="date" id="data-inceput">
+                </div>
+                <div class="form-grup">
+                    <label>3. Data Sfârșit</label>
+                    <input type="date" id="data-sfarsit">
+                </div>
+            </div>
+
+            <div class="form-grup">
+                <label>4. Motivul Absenței</label>
+                <input type="text" id="selecteaza-motiv">
+            </div>
+
+            <button id="selecteaza-buton" class="buton-blocheaza">Blochează Perioada în Calendar</button>
+        </div>
+    </div>
+
+</body>
+</html>

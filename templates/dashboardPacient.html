@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Pacient</title>
+    <script src="{{ url_for('static', filename='dashboardPacient.js') }}" defer></script>
+    
+    <style>
+        /* CSS - IL PUNEM AICI */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6; /* culoarea la background */
+            color: #333;
+        }
+
+        /* BARA DE NAVIGATIE */
+        .navbar {
+            background-color: #1a293b; /* culoarea la background */
+            color: white; /* culoarea scrisului  */
+            padding: 15px 30px; /* padding-ul*/
+            display: flex; /* container-flex pentru align-items/justfy-content */
+            justify-content: space-between;  /* in stanga numele spitalului si dreapta optiunile  */
+            align-items: center; /* elementele centrate pe mijloc */
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5); /* Umbra */
+        }
+
+        .navbar-titlu {
+            font-size: 25px; 
+        }
+
+        .navbar-optiuni a {
+            color: white;
+            text-decoration: none; /* sa nu fie subliniate */
+            margin-left: 20px; /* distanta dintre ele si * */
+            font-size: 15px;
+            transition: color 0.5s; /*la hover */
+        }
+
+        .navbar-optiuni a:hover {
+            color: #4da6ff; /* la hover se face culoarea asta */
+        }
+
+        /* CONTINUTUL PAGINII */
+        .container {
+            max-width: 1000px; /* maxim */
+            margin: 40px auto; 
+            padding: 0 20px;
+        }
+
+        /* Sectiunea de intro */
+        .intro-sectiune {
+            margin-bottom: 30px;
+        }
+
+        /* Mesajul cu Salut */
+        .intro-sectiune h1 {
+            color: #1a293b;
+            margin-bottom: 5px;
+        }
+
+        /* Info sectiune */
+        .intro-sectiune p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* Panou Programare */
+        .panou-rezervare {
+            background-color: white;
+            border-radius: 12px; /* colturi rotunde */
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); /* Umbra */
+            border-top: 5px solid #1a293b; /* border sus */
+        }
+
+        /* Detaliile */
+        .panou-rezervare h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #1a293b;
+            border-bottom: 1px solid #eee;  /* border doar jos ca o linie */
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid; /* devin celule  */
+            grid-template-columns: 1fr 1fr 1fr; /* 3 celule total egale */
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-grup {
+            display: flex; /* pentru flex */
+            flex-direction: column;
+        } 
+
+        .form-grup label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-grup select, .form-grup input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        /* Sloturile */
+        #zona-sloturi {
+            display: none; 
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        #buton-rezerva{
+            display: none;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        #buton-rezerva:hover{
+            background-color: rgb(1, 106, 48);
+        }
+
+        .ore {
+            display: grid;  /* devin celule  */
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .buton-ora {
+            background-color: #fdfbf7;
+            border: 1px solid #1a293b;
+            color: #1a293b;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        /* cand facem hover pe buton/selectam  */
+        .buton-ora:hover, .buton-ora.activ {
+            background-color: #1a293b;
+            color: white;
+        }
+
+        /* pt tel */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr; 
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bara de navgiatie -->
+    <nav class="navbar">
+        <!-- Numele spitalului -->
+        <div class="navbar-titlu">AntonioMed - Pacient</div>
+        <!-- Optiunile -->
+        <div class="navbar-optiuni">
+            <a href="/dashboardPacient">Programare Nouă</a>
+            <a href="/istoric">Istoric</a>
+            <a href="/echipa_medicala">Echipa Medicală</a>
+            <a href="/raport">Rapoarte</a>
+            <a href="/inregistrare">Deconectare</a>
+        </div>
+    </nav>
+
+    <!-- Panoul principal -->
+    <div class="container">
+        <!-- Titlul inainte de alegeri -->
+        <div class="intro-sectiune">
+            <h1 id="titlu-bun-venit">Salut, Pacient!</h1>
+            <!-- mici detalii -->
+            <p>Folosește panoul de mai jos pentru a-ți programa o nouă vizită la clinica AntonioMed.</p>
+        </div>
+
+        <!-- Panoul de rezervare -->
+        <div class="panou-rezervare">
+            <h3>Pasul 1: Detalii Consultație</h3>
+            
+            <!-- Alegerile -->
+            <div class="form-grid">
+                <!-- formul un grup de coloane pentru fiecare algere : label + introducere -->
+                <div class="form-grup">
+                    <!-- Specializarea -->
+                    <label>1. Specializarea (Obligatoriu)</label>
+                    <select id="selecteaza-specializare">
+                        <option value="">Se încarcă...</option>
+                        </select>
+                </div>
+
+                <div class="form-grup">
+                    <!-- Doctorul-->
+                    <label>2. Doctorul (Opțional)</label>
+                    <select id="selecteaza-doctor" disabled>
+                        <option value="">Oricare medic disponibil</option>
+                        </select>
+                </div>
+
+                <div class="form-grup">
+                    <!-- Data -->
+                    <label>3. Data Dorită</label>
+                    <input type="date" id="selecteaza-data" disabled>
+                </div>
+            </div>
+
+            <!-- Sloturile dupa ce se selecteaza tot -->
+            <div id="zona-sloturi">
+                <h3>Pasul 2: Alege Ora Liberă</h3>
+                <p id="mesaj-sloturi">Căutăm sloturi libere...</p>
+                <div class="ore" id="container-ore">
+                    </div>
+                
+                <button id="buton-rezerva">Confirmă Programarea</button>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

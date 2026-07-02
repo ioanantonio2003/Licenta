@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Înregistrare Pacient</title>
+    <script src="{{ url_for('static', filename='inregistrare.js') }}" defer></script>
+    
+    <style>
+        /* CSS - IL PUNEM AICI */
+        body { 
+            background-color: #1a293b; /* Bleumarin */
+            margin: 0;
+            height: 110vh; /* inaltimea */
+            display: flex; /* container-flex pentru align-items/justfy-content */
+            justify-content: center; /* containerul pe orizontala*/
+            align-items: center;     /* elementele centrate pe mijloc */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        /* PANOUL CENTRAL  */
+        .panou-central {
+            background-color: #fdfbf7; /* Crem  */
+            padding: 40px;
+            border-radius: 12px; /* colturi rotubnde */
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5); /* Umbra */
+            width: 100%;
+            max-width: 400px; /* Latimea maxima */
+        }
+
+        .panou-central h2 {
+            text-align: center; /* central */
+            margin-top: 0; 
+            color: #1a293b;
+        }
+
+        .form-grup {
+            margin-bottom: 15px; /* despartirea label-urilor */
+        }
+
+        .form-grup label {
+            display: block; /* devin blocuri */
+            margin-bottom: 5px;
+            font-weight: 600; /* grosimea */
+            font-size: 14px; /* marimea */
+        }
+
+        .form-grup input {
+            width: 100%; /* ia toata latimea posibila */
+            padding: 10px;
+            border: 2px solid #ccc; /* border-ul */
+            border-radius: 6px; /* border rotund */
+            box-sizing: border-box; /* padding-ul nu strica latimea */
+            font-size: 14px;  /* marimea */
+        }
+
+        /* BUTONUL DE SUBMIT */
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a293b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s; /* la hover tranzitia dureaza 0.3s */
+        }
+
+        button[type="submit"]:hover {
+            background-color: #2a405a; /* la hover se schimba mai deschis culoarea */
+        }
+
+        .link-logare {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .link-logare a {
+            color: #1a293b;
+            font-weight: bold;
+            text-decoration: none; /* sa nu fie subliniat */
+        }
+    </style>
+</head>
+<body>
+    <!-- Containerul principal -->
+    <div class="panou-central">
+        <h2><i>Creează contul</i></h2>
+        
+        <!-- Blocul in caz de eroare -->
+        <div id="eroare-inregistrare" style="color: #d9534f; text-align: center; display: none; margin-bottom: 15px; font-weight: bold;"></div>
+
+        <!-- FORM - FIECARE DIV CU LABEL SI INPUT -->
+        <form id="form-inregistrare">
+            <div class="form-grup">
+                <label>Nume:</label>
+                <input type="text" id="nume" required>
+            </div>
+
+            <div class="form-grup">
+                <label>Prenume:</label>
+                <input type="text" id="prenume" required>
+            </div>
+
+            <div class="form-grup">
+                <label>CNP:</label>
+                <input type="text" id="cnp" required>
+            </div>
+
+            <div class="form-grup">
+                <label>Email:</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="form-grup">
+                <label>Telefon:</label>
+                <input type="text" id="telefon" required>
+            </div>
+
+            <div class="form-grup">
+                <label>Vârstă:</label>
+                <input type="number" id="varsta" required>
+            </div>
+
+            <div class="form-grup">
+                <label>Parolă:</label>
+                <input type="password" id="parola" required>
+            </div>
+
+            <button type="submit">Înregistrează-te</button>
+        </form>
+
+        <!-- Linkul catre pagina de logare -->
+        <div class="link-logare">
+            Ai deja cont? <a href="/logare">Loghează-te aici</a>
+        </div>
+    </div>
+
+</body>
+</html>

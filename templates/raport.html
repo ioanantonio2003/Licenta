@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapoarte Medicale</title>
+    <script src="{{ url_for('static', filename='raport.js') }}" defer></script>
+    
+    <style>
+       /* CSS - IL PUNEM AICI */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6; /* culoarea la background */
+            color: #333;
+        }
+
+        /* BARA DE NAVIGATIE */
+        .navbar {
+            background-color: #1a293b; /* culoarea la background */
+            color: white; /* culoarea scrisului  */
+            padding: 15px 30px; /* padding-ul*/
+            display: flex; /* container-flex pentru align-items/justfy-content */
+            justify-content: space-between;  /* in stanga numele spitalului si dreapta optiunile  */
+            align-items: center; /* elementele centrate pe mijloc */
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5); /* Umbra */
+        }
+
+        .navbar-titlu {
+            font-size: 25px; 
+        }
+
+        .navbar-optiuni a {
+            color: white;
+            text-decoration: none; /* sa nu fie subliniate */
+            margin-left: 20px; /* distanta dintre ele si * */
+            font-size: 15px;
+            transition: color 0.5s; /*la hover */
+        }
+
+        .navbar-optiuni a:hover {
+            color: #4da6ff; /* la hover se face culoarea asta */
+        }
+
+        .container {
+            max-width: 1000px; /* maxim */
+            margin: 40px auto; 
+            padding: 0 20px;
+        }
+
+      h2 { 
+            color: #1a293b;
+            border-bottom: 2px solid #ddd; /* Sa se vada doar bara de jos ca o linie */
+            padding-bottom: 10px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        /* cardurile RAPORT */
+        .card-raport {
+            background: white;
+            border-radius: 8px; /* rotunde */
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); /* Umbra */
+            border-top: 5px solid #28a745;
+        }
+
+        /* antetul raportului */
+        .antet-raport {
+            display: flex; /* pt justify content */
+            justify-content: space-between; /* intre ele stanga dreapta */
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        /* campurile */
+        .camp-raport { margin-bottom: 15px; }
+        .camp-raport h4 { margin: 0 0 5px 0; color: #1a293b; font-size: 15px; }
+        .camp-raport p { margin: 0; background: #fdfbf7; padding: 10px; border-radius: 5px; border: 1px solid #eee; }
+
+        /* butonul de descarcare */
+        .buton-pdf {
+            background-color: #1a293b;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        /* la hover */
+        .buton-pdf:hover{ 
+            background-color: #2a405a; 
+        }
+        .mesaj-gol { text-align: center; color: #666; font-style: italic; }
+
+        /* pentru descarcare */
+       @media print {
+            body { background-color: white; }
+            .navbar { display: none !important; } /* fara navbar*/
+            .buton-pdf { display: none !important; } /* fara buton */
+            h2 { display: none !important; } /* fara titlu */
+            
+            /* fara cardurile neselectate */
+            .card-raport { 
+                display: none !important; 
+            }
+            
+            /* doar raportul activ*/
+            .card-raport.print-activ {
+                display: block !important;
+                box-shadow: none; 
+                border: 1px solid #ccc; 
+                page-break-inside: avoid; 
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bara de navgiatie -->
+    <nav class="navbar">
+        <!-- Numele spitalului -->
+        <div class="navbar-titlu">AntonioMed - Pacient</div>
+        <!-- Optiunile -->
+        <div class="navbar-optiuni">
+            <a href="/dashboardPacient">Programare Nouă</a>
+            <a href="/istoric">Istoric</a>
+            <a href="/echipa_medicala">Echipa Medicală</a>
+            <a href="/raport">Rapoarte</a>
+            <a href="/inregistrare">Deconectare</a>
+        </div>
+    </nav>
+
+     <!-- Containerul cu rapoarte-->
+    <div class="container">
+        <h2>Dosarul Tău Medical</h2>
+        <div id="container-rapoarte">
+            <p class="mesaj-gol">Se încarcă rapoartele...</p>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echipa Medicală</title>
+    <script src="{{ url_for('static', filename='echipaMedicala.js') }}" defer></script>
+    
+    <style>
+        /* CSS - IL PUNEM AICI */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6; /* culoarea la background */
+            color: #333;
+        }
+
+        /* BARA DE NAVIGATIE */
+        .navbar {
+            background-color: #1a293b; /* culoarea la background */
+            color: white; /* culoarea scrisului  */
+            padding: 15px 30px; /* padding-ul*/
+            display: flex; /* container-flex pentru align-items/justfy-content */
+            justify-content: space-between;  /* in stanga numele spitalului si dreapta optiunile  */
+            align-items: center; /* elementele centrate pe mijloc */
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5); /* Umbra */
+        }
+
+        .navbar-titlu {
+            font-size: 25px; 
+        }
+
+        .navbar-optiuni a {
+            color: white;
+            text-decoration: none; /* sa nu fie subliniate */
+            margin-left: 20px; /* distanta dintre ele si * */
+            font-size: 15px;
+            transition: color 0.5s; /*la hover */
+        }
+
+        .navbar-optiuni a:hover {
+            color: #4da6ff; /* la hover se face culoarea asta */
+        }
+
+         /* CONTINUTUL PAGINII */
+        .container {
+            max-width: 1000px; /* maxim */
+            margin: 40px auto; 
+            padding: 0 20px;
+        }
+
+        h2 { 
+            color: #1a293b;
+            border-bottom: 2px solid #ddd; /* Sa se vada doar bara de jos ca o linie */
+            padding-bottom: 10px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        /* --- GRID PENTRU CARDURILE DOCTORILOR --- */
+        .grid-echipa {
+            display: grid; /* devin celule  */
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));  /* maxim si minim  */
+            gap: 20px; /* distanta dintre ele */
+        }
+
+        .card-doctor {
+            background: white;
+            padding: 25px;
+            border-radius: 12px; /* rotunde */
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5); /* Umbra */
+            text-align: center; /* central */
+            border-top: 5px solid #1a293b; /* border doar sus */
+            transition: transform 0.3s;
+        }
+
+        /* la hover se face in sus */
+        .card-doctor:hover { 
+            transform: translateY(-5px); 
+        }
+
+        .card-doctor h3 { 
+            margin-top: 0;
+            color: #1a293b;
+        }
+
+        .nota-medie { font-size: 24px;
+            font-weight: bold;
+            color:#f39c12;
+            margin: 10px 0; 
+        
+        }
+        .numar-recenzii {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* BUTOANELE */
+        .buton-citeste {
+            background-color: #1a293b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;/* margini rotunde */
+            cursor: pointer;/* pointer */
+            font-weight: bold;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        /* la hover */
+        .buton-citeste:hover {
+            background-color: #2a405a; 
+        }
+
+        /* pentru butoanele fara recenzii */
+        .buton-citeste:disabled {
+            background-color: #ccc;
+            cursor: not-allowed; }
+
+        /* Fereastra de recenzii*/
+        .modal {
+            display: none; /* ascunsa*/
+            position: fixed; /* sa fie fix*/
+            top: 0;/* left */
+            width: 100%;
+            height: 100%; /*pozitie fixa*/
+            background-color: rgba(30, 24, 24, 0.5); 
+            justify-content: center;
+            align-items: center;/* central*/
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px; /* rotund */
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.1); /* Umbra */
+        }
+
+        .modal-header {display: flex;
+            justify-content: space-between; /* stanga-dreapta  */
+            align-items: center; border-bottom: 1px solid #eee; /* border doar jos */
+            padding-bottom: 10px; 
+            margin-bottom: 20px; 
+        }
+        .modal-header h3 { margin: 0; color: #1a293b; } /* titlul */
+        .buton-inchide { background: none; border: none; font-size: 24px; cursor: pointer; color: #999; } /* butonul x */
+        .buton-inchide:hover { color: #333; } /* la hover */
+
+        /* Recenziile */
+        .lista-recenzii {
+            max-height: 400px; /* inaltimea */
+            overflow-y: auto;  /* pentru bara in caz de recenzii multe*/
+            padding-right: 10px;
+        }
+
+        /* Recenzie*/
+        .recenzie {
+            background: #fdfbf7;
+            padding: 15px;
+            border-radius: 8px; /* rotunde */
+            margin-bottom: 15px;
+            border-left: 4px solid #f39c12;/* border doar la stanga */
+        }
+        .header-recenzie {
+            display: flex;
+            justify-content: space-between;/* stanga dratpa */
+            font-size: 13px; color: #666;
+            margin-bottom: 8px;
+        }
+        .stele { font-weight: bold; color: #f39c12; }
+        .recenzie p { margin: 0; font-size: 15px;}
+        
+        .mesaj-gol { text-align: center; color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <!-- Bara de navgiatie -->
+    <nav class="navbar">
+        <!-- Numele spitalului -->
+        <div class="navbar-titlu">AntonioMed - Pacient</div>
+        <!-- Optiunile -->
+        <div class="navbar-optiuni">
+           <a href="/dashboardPacient">Programare Nouă</a>
+            <a href="/istoric">Istoric</a>
+            <a href="/echipa_medicala">Echipa Medicală</a>
+            <a href="/raport">Rapoarte</a>
+            <a href="/inregistrare">Deconectare</a>
+        </div>
+    </nav>
+
+    <!-- Pagina -->
+    <div class="container">
+        <h2>Echipa Noastră Medicală</h2>
+        
+        <!-- Doctorii -->
+        <div id="grid-echipa" class="grid-echipa">
+            <p class="mesaj-gol">Se încarcă lista medicilor...</p>
+        </div>
+    </div>
+
+    <!-- Pagina modal -->
+    <div id="modal-recenzii" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="titlu-doctor">Recenzii Medic</h3>
+                <button class="buton-inchide" id="buton-inchide-modal">&times;</button>
+            </div>
+            
+            <!-- recenziile -->
+            <div id="container-recenzii" class="lista-recenzii">
+                <p class="mesaj-gol">Se încarcă recenziile...</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

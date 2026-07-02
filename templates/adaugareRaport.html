@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaugă Raport</title>
+    <script src="{{ url_for('static', filename='adaugareRaport.js') }}" defer></script>
+    
+    <style>
+         /* CSS - IL PUNEM AICI */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6; /* culoarea la background */
+            color: #333;
+        }
+
+        /* BARA DE NAVIGATIE */
+        .navbar {
+            background-color: #1a293b; /* culoarea la background */
+            color: white; /* culoarea scrisului  */
+            padding: 15px 30px; /* padding-ul*/
+            display: flex; /* container-flex pentru align-items/justfy-content */
+            justify-content: space-between;  /* in stanga numele spitalului si dreapta optiunile  */
+            align-items: center; /* elementele centrate pe mijloc */
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5); /* Umbra */
+        }
+
+        .navbar-titlu {
+            font-size: 25px; 
+        }
+
+        .navbar-optiuni a {
+            color: white;
+            text-decoration: none; /* sa nu fie subliniate */
+            margin-left: 20px; /* distanta dintre ele si * */
+            font-size: 15px;
+            transition: color 0.5s; /*la hover */
+        }
+
+        .navbar-optiuni a:hover {
+            color: #4da6ff; /* la hover se face culoarea asta */
+        }
+
+        .container { 
+            max-width: 800px; /* marimea containerului maxim */
+            margin: 40px auto;  
+            padding: 0 20px; 
+        }
+
+        /* FORMULAR */
+        .panou-formular {
+            background-color: white; /* backgr */
+            border-radius: 12px;/* rotunde */
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); /* Umbra */
+            border-top: 5px solid #1a293b;
+        }
+
+        /* Titlul */
+        .panou-formular h2 { margin-top: 0;
+            color: #1a293b;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px; 
+            margin-bottom: 25px;
+        }
+
+        /* Prinele 3 */
+        .form-grid-3 {
+            display: grid;/* devin celule  */
+            grid-template-columns: 1fr 1fr 1fr;/* 3 parti egale */
+            gap: 15px; /* distanta */
+            margin-bottom: 20px;
+        }
+
+        .form-grup { 
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column; /* tip coloana */
+        }
+
+        .form-grid-3 .form-grup {
+            margin-bottom: 0;/* sa nu se dubleze */
+        } 
+
+        /* LABEL */
+        .form-grup label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #1a293b; }
+        
+            /* PT LOCURILE DE INTRODUS */
+        .form-grup select, .form-grup input, .form-grup textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px; font-size: 14px;
+            font-family: inherit;/* PARINTE */
+            resize: vertical; /* DOAR JOS */
+            background-color: #fff;
+        }
+        
+        .form-grup textarea {
+            min-height: 100px;
+        }
+
+        .buton-salveaza {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 16px;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .buton-salveaza:hover {
+            background-color: #218838;
+        }
+
+        /* ecrane mici */
+        @media (max-width: 768px) {
+            .form-grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bara de navgiatie -->
+    <nav class="navbar">
+        <!-- Numele spitalului -->
+        <div class="navbar-titlu">AntonioMed - Admin</div>
+        <!-- Optiunile -->
+        <div class="navbar-optiuni">
+            <a href="/dashboardAdmin">Dashboard</a>
+            <a href="/pacienti">Pacienți</a>
+            <a href="/adaugare_raport">Rapoarte Medicale</a>
+            <a href="/indisponibilitate_doctor">Indisponibilitati</a>
+            <a href="/inregistrare">Deconectare</a>
+        </div>
+    </nav>
+
+    <!-- Containerul Principal-->
+    <div class="container">
+        <!-- Formularul -->
+        <div class="panou-formular">
+            <h2>Înregistrare Raport</h2>
+            
+            <!-- DoctorulPACIENTUL,DATA -->
+            <div class="form-grid-3">
+                <div class="form-grup">
+                    <label>1. Doctorul </label>
+                    <select id="selecteaza-doctor">
+                        <option value="">Se încarcă...</option>
+                    </select>
+                </div>
+
+                <div class="form-grup">
+                    <label>2. Pacientul</label>
+                    <select id="selecteaza-pacient">
+                        <option value="">Se încarcă...</option>
+                    </select>
+                </div>
+
+                <div class="form-grup">
+                    <label>3. Data Consultației</label>
+                    <input type="date" id="selecteaza-data">
+                </div>
+            </div>
+
+            <div class="form-grup">
+                <label>4. Diagnostic </label>
+                <input type="text" id="selecteaza-diagnostic">
+            </div>
+
+            <div class="form-grup">
+                <label>5. Note </label>
+                <textarea id="selecteaza-note" ></textarea>
+            </div>
+
+            <div class="form-grup">
+                <label>6. Tratament</label>
+                <textarea id="selecteaza-tratament"></textarea>
+            </div>
+
+            <button id="buton-salveaza" class="buton-salveaza">Salvează și Adaugă la Dosar</button>
+        </div>
+    </div>
+
+</body>
+</html>

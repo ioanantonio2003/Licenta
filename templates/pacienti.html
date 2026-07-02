@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacienți</title>
+    <script src="{{ url_for('static', filename='pacienti.js') }}" defer></script>
+    
+    <style>
+         /* CSS - IL PUNEM AICI */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6; /* culoarea la background */
+            color: #333;
+        }
+
+        /* BARA DE NAVIGATIE */
+        .navbar {
+            background-color: #1a293b; /* culoarea la background */
+            color: white; /* culoarea scrisului  */
+            padding: 15px 30px; /* padding-ul*/
+            display: flex; /* container-flex pentru align-items/justfy-content */
+            justify-content: space-between;  /* in stanga numele spitalului si dreapta optiunile  */
+            align-items: center; /* elementele centrate pe mijloc */
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5); /* Umbra */
+        }
+
+        .navbar-titlu {
+            font-size: 25px; 
+        }
+
+        .navbar-optiuni a {
+            color: white;
+            text-decoration: none; /* sa nu fie subliniate */
+            margin-left: 20px; /* distanta dintre ele si * */
+            font-size: 15px;
+            transition: color 0.5s; /*la hover */
+        }
+
+        .navbar-optiuni a:hover {
+            color: #4da6ff; /* la hover se face culoarea asta */
+        }
+
+        .container { 
+            max-width: 1000px; /* marimea containerului maxim */
+            margin: 40px auto;  
+            padding: 0 20px; 
+        }
+
+        /* sectiunea titlu si bara */
+        .header {
+            display: flex;
+            flex-direction: column; /* una sub alta */
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .header h2 { color: #1a293b; }
+
+        /* Bara de cautare */
+        .bara-cautare { 
+            padding: 12px 20px;
+            border: 1px solid #ccc;
+            border-radius: 30px; 
+            width: 300px;
+            font-size: 15px;
+        }
+
+        
+        /*PACIENTII*/
+        .grid-pacienti {
+            display: grid;/* devin celule */
+            grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));/* in functie de ecran*/
+            gap: 20px;
+        }
+        
+        /* cardurile oentru pacienti*/
+        .card-pacient { 
+            background: white;
+            padding: 20px;
+            border-radius: 10px; 
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            border-top: 4px solid #1a293b;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .nume-pacient {font-size: 18px; font-weight: bold; color: #1a293b; margin-bottom: 5px; border-bottom: 1px solid #eee; padding-bottom: 10px;}
+        .detalii-pacient {font-size: 14px; margin-bottom: 15px; line-height: 1.6; }
+
+
+        /* Butonul de vizualizare a programarilor*/
+        .buton-programari { 
+            background-color: #1a293b;
+            color: white;
+            border: none;
+            padding: 10px; 
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .buton-programari:hover { 
+            background-color: #2a405a;
+        }
+
+        .mesaj-gol { grid-column: 1 / -1; text-align: center; color: #888; font-style: italic; padding: 20px; }
+
+        /*pagina modala */
+        .modal {
+            display: none; /* ascunsa*/
+            position: fixed; /* sa fie fix*/
+            top: 0;/* left */
+            width: 100%;
+            height: 100%; /*pozitie fixa*/
+            background-color: rgba(30, 24, 24, 0.5); 
+            justify-content: center;
+            align-items: center;/* central*/
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px; /* rotund */
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.1); /* Umbra */ 
+            display:flex; 
+            flex-direction: column;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center; border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+
+        .modal-header h3 {margin: 0; color: #1a293b; }
+
+        .buton-inchidere {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer; 
+            color: #999;
+        }
+        .buton-inchidere:hover { 
+            color: #333
+        }
+        
+        .programari{
+            overflow-y: auto;
+        }
+        
+        .item-programare {
+            background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #28a745; }
+        .item-programare p {margin:0;font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <!-- Bara de navgiatie -->
+    <nav class="navbar">
+        <!-- Numele spitalului -->
+       <div class="navbar-titlu">AntonioMed - Admin</div>
+        <!-- Optiunile -->
+        <div class="navbar-optiuni">
+            <a href="/dashboardAdmin">Dashboard</a>
+            <a href="/pacienti">Pacienți</a>
+            <a href="/adaugare_raport">Rapoarte Medicale</a>
+            <a href="/indisponibilitate_doctor">Indisponibilitati</a>
+            <a href="/inregistrare">Deconectare</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h2>Baza de Date Pacienți</h2>
+            <input type="text" id="bara-cautare" class="bara-cautare" placeholder="Caută după nume sau CNP">
+        </div>
+
+        <div id="grid-pacienti" class="grid-pacienti">
+            <p class="mesaj-gol">Se încarcă baza de date...</p>
+        </div>
+    </div>
+
+    <div id="modal-programari" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="titlu-modal">Programări Viitoare</h3>
+                <button class="buton-inchidere" id="buton-inchidere">&times;</button>
+            </div>
+            <div id="programari" class="programari">
+                </div>
+        </div>
+    </div>
+
+</body>
+</html>

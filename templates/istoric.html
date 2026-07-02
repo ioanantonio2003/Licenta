@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Istoric</title>
+    <script src="{{ url_for('static', filename='istoric.js') }}" defer></script>
+    
+    <style>
+        /* CSS - IL PUNEM AICI */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6; /* culoarea la background */
+            color: #333;
+        }
+
+        /* BARA DE NAVIGATIE */
+        .navbar {
+            background-color: #1a293b; /* culoarea la background */
+            color: white; /* culoarea scrisului  */
+            padding: 15px 30px; /* padding-ul*/
+            display: flex; /* container-flex pentru align-items/justfy-content */
+            justify-content: space-between;  /* in stanga numele spitalului si dreapta optiunile  */
+            align-items: center; /* elementele centrate pe mijloc */
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5); /* Umbra */
+        }
+
+        .navbar-titlu {
+            font-size: 25px; 
+        }
+
+        .navbar-optiuni a {
+            color: white;
+            text-decoration: none; /* sa nu fie subliniate */
+            margin-left: 20px; /* distanta dintre ele si * */
+            font-size: 15px;
+            transition: color 0.5s; /*la hover */
+        }
+
+        .navbar-optiuni a:hover {
+            color: #4da6ff; /* la hover se face culoarea asta */
+        }
+
+         /* CONTINUTUL PAGINII */
+        .container {
+            max-width: 1000px; /* maxim */
+            margin: 40px auto; 
+            padding: 0 20px;
+        }
+
+        h2 { 
+            color: #1a293b;
+            border-bottom: 2px solid #ddd; /* Sa se vada doar bara de jos ca o linie */
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+
+        /* CARDURILE DE PROGRAMARI */
+        .grid-programari {
+            display: grid; /* devin celule  */
+            grid-template-columns: 1fr; /*toata portiunea   */
+            gap: 15px; /* distanta dintre ele  */
+            margin-top: 20px;
+        }
+
+        /* CARDURILE  */
+        .card-programare {
+            background: white;
+            border-left: 5px solid #1a293b; /* border la stanga */
+            padding: 20px;
+            border-radius: 8px; /* border rotund */
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.1); /* Umbra */
+            display: flex; 
+            justify-content: space-between; /* detaliile la stanga, butonul la dreaopta */
+            align-items: center; /* central */
+        }
+
+        /* Border pt cardurile finalizate*/
+        .card-programare.finalizata {
+            border-left: 5px solid #6c757d; /* border pentru cele finalizate*/
+
+        }
+
+        /* p-urile din detalii */
+        .detalii p { 
+            margin: 5px 0;
+        }
+        
+
+        /* --- BUTOANE --- */
+        .buton {
+            padding: 8px 16px;
+            border: none; /* fara border */
+            border-radius: 5px; /* border rotund */
+            cursor: pointer; /* pointer */
+            font-weight: bold; /* bold */
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        /* butonul de anulare */
+        .buton-anulare { 
+            background-color: #dc3545;
+            color: white; 
+        }
+
+        /* la hover */
+        .buton-anulare:hover { 
+            background-color: #c82333; 
+        }
+        
+        /* butonul de recenzie */
+        .buton-recenzie { 
+            background-color: #28a745;
+            color: white; 
+        }
+
+        /* la hover */
+        .buton-recenzie:hover { 
+            background-color: #218838; 
+        }
+
+        /* Fereastra de recenzie*/
+        .modal {
+            display: none; /* ascunsa*/
+            position: fixed; /* sa fie fix*/
+            top: 0;/* left */
+            width: 100%;
+            height: 100%; /*pozitie fixa*/
+            background-color: rgba(30, 24, 24, 0.5); 
+            justify-content: center;
+            align-items: center;/* central*/
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px; /* rotund */
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.1); /* Umbra */
+        }
+
+        .modal-content h3 { 
+            margin-top: 0;
+            color: #1a293b; 
+        
+        }
+        
+        .modal-content label { 
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        
+        }
+        .modal-content select, .modal-content textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc; 
+            border-radius: 5px;/* rotund */
+            box-sizing: border-box;
+        }
+        .modal-content textarea {
+            height: 100px;
+        }
+        
+        .modal-butoane { margin-top: 20px; 
+            display: flex; /* pt justify content */
+            justify-content: flex-end; /* de la dreapta */
+            gap: 10px; 
+        }
+
+        .buton-modal {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .mesaj-gol { 
+            color: #666;
+            font-style: italic; 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bara de navgiatie -->
+    <nav class="navbar">
+        <!-- Numele spitalului -->
+        <div class="navbar-titlu">AntonioMed - Pacient</div>
+        <!-- Optiunile -->
+        <div class="navbar-optiuni">
+           <a href="/dashboardPacient">Programare Nouă</a>
+            <a href="/istoric">Istoric</a>
+            <a href="/echipa_medicala">Echipa Medicală</a>
+            <a href="/raport">Rapoarte</a>
+            <a href="/inregistrare">Deconectare</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Următoarele Programări</h2>
+        <div id="container-viitoare" class="grid-programari">
+            <p>Se încarcă datele...</p>
+        </div>
+
+        <h2>Istoric Vizite</h2>
+        <div id="container-finalizate" class="grid-programari">
+            <p>Se încarcă datele...</p>
+        </div>
+    </div>
+
+    <!-- Pagina modal -->
+    <div id="modal-recenzie" class="modal">
+        <div class="modal-content">
+            <h3>Cum a fost vizita?</h3>
+            <p id="nume-doctor"></p>
+            
+            <label>Nota acordată:</label>
+            <select id="nota">
+                <option value="5">5 Stele - Excelent</option>
+                <option value="4">4 Stele - Foarte Bine</option>
+                <option value="3">3 Stele - Bine</option>
+                <option value="2">2 Stele - Slab</option>
+                <option value="1">1 Stea - Foarte Slab</option>
+            </select>
+
+            <label>Comentariu (opțional):</label>
+            <textarea id="comentariu" placeholder="Spune-ne cum te-ai simțit..."></textarea>
+
+            <div class="modal-butoane">
+                <button class="buton buton-modal" id="buton-inchidere">Renunță</button>
+                <button class="buton buton-modal" id="buton-trimitere">Trimite Recenzia</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
